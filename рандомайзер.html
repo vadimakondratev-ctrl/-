@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Генератор больших объемов случайных символов (Оптимизированный)</title>
+    <style>
+        body { font-family: sans-serif; }
+        #resultContainer { white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body>
+    <h1>Генератор случайных символов (Оптимизированный)</h1>
+    <label for="charCount">Количество символов:</label>
+    <input type="number" id="charCount" min="1" value="1000000" step="100000">
+    <button onclick="generateCharacters()">Сгенерировать</button>
+    <div id="resultContainer"></div>
+
+    <script>
+        function generateCharacters() {
+            const charCount = parseInt(document.getElementById("charCount").value, 10);
+            const resultContainer = document.getElementById("resultContainer");
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            const chunkSize = 65536; // Максимальный размер "порции" для TextDecoder (делитель 2)
+
+            resultContainer.innerHTML = ''; // Очищаем предыдущий результат
+
+            for (let i = 0; i < charCount; i += chunkSize) {
+                const currentChunkSize = Math.min(chunkSize, charCount - i); // Определяем фактический размер порции
+                let chunk = '';
+                for (let j = 0; j < currentChunkSize; j++) {
+                    chunk += characters.charAt(Math.floor(Math.random() * characters.length));
+                }
+                resultContainer.appendChild(document.createTextNode(chunk)); // Добавляем как текстовый узел
+            }
+        }
+    </script>
+</body>
+</html>
